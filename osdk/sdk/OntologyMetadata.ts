@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/recaj-6810-jpn-self-regulatory-catalog-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/assoc-6810-jpn-recaj-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-68-v1';
 /**

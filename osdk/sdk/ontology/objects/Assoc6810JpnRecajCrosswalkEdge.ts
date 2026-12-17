@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AssociationRule } from './AssociationRule.js';
+import type { Assoc6810JpnRecajConceptNode } from './Assoc6810JpnRecajConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MemberCompany {
+export namespace Assoc6810JpnRecajCrosswalkEdge {
   export type PropertyKeys =
-    | 'companyName'
-    | 'complianceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isGoodStanding'
-    | 'memberId'
-    | 'membershipDate'
-    | 'prefectureCode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicableRules: AssociationRule.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc6810JpnRecajConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompanyName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly companyName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'ConceptNodeId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace MemberCompany {
     /**
      *   property status: active
      *
-     *   display name: 'IsGoodStanding'
+     *   display name: 'MappingRelation'
      */
-    readonly isGoodStanding: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MembershipDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly membershipDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PrefectureCode'
+     *   display name: 'TargetConceptCode'
      */
-    readonly prefectureCode: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,38 @@ export namespace MemberCompany {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MemberCompany, MemberCompany.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    Assoc6810JpnRecajCrosswalkEdge,
+    Assoc6810JpnRecajCrosswalkEdge.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberCompany.Props = keyof MemberCompany.Props,
-  > = $Osdk.Instance<MemberCompany, OPTIONS, K>;
+    K extends keyof Assoc6810JpnRecajCrosswalkEdge.Props = keyof Assoc6810JpnRecajCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc6810JpnRecajCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberCompany.Props = keyof MemberCompany.Props,
+    K extends keyof Assoc6810JpnRecajCrosswalkEdge.Props = keyof Assoc6810JpnRecajCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MemberCompany extends $ObjectTypeDefinition {
+export interface Assoc6810JpnRecajCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MemberCompany';
-  primaryKeyApiName: 'memberId';
+  apiName: 'Assoc6810JpnRecajCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MemberCompany.ObjectSet;
-    props: MemberCompany.Props;
-    linksType: MemberCompany.Links;
-    strictProps: MemberCompany.StrictProps;
-    requiredProps: 'memberId';
-    apiName: 'MemberCompany';
-    description: 'A real estate company that is a member of RECAJ and subject to its self-regulatory rules.';
-    displayName: 'Member Company';
+    objectSet: Assoc6810JpnRecajCrosswalkEdge.ObjectSet;
+    props: Assoc6810JpnRecajCrosswalkEdge.Props;
+    linksType: Assoc6810JpnRecajCrosswalkEdge.Links;
+    strictProps: Assoc6810JpnRecajCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc6810JpnRecajCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-6810-JPN-RECAJ concepts to external registries.';
+    displayName: 'ASSOC-6810-JPN-RECAJ Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +163,42 @@ export interface MemberCompany extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableRules: $ObjectMetadata.Link<AssociationRule, true>;
+      sourceConcept: $ObjectMetadata.Link<Assoc6810JpnRecajConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'memberId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompanyName'
+       *   display name: 'CanonicalTargetId'
        */
-      companyName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'ConceptNodeId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +220,33 @@ export interface MemberCompany extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsGoodStanding'
+       *   display name: 'MappingRelation'
        */
-      isGoodStanding: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'OntologyVerificationState'
        */
-      memberId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      membershipDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PrefectureCode'
+       *   display name: 'TargetConceptCode'
        */
-      prefectureCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +260,23 @@ export interface MemberCompany extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MemberCompany';
+    rid: 'ri.Assoc6810JpnRecajCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'memberId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MemberCompany = {
+export const Assoc6810JpnRecajCrosswalkEdge = {
   type: 'object',
-  apiName: 'MemberCompany',
+  apiName: 'Assoc6810JpnRecajCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'memberId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MemberCompany',
+    rid: 'ri.Assoc6810JpnRecajCrosswalkEdge',
   },
-} satisfies MemberCompany & { internalDoNotUseMetadata: { rid: string } } as MemberCompany;
+} satisfies Assoc6810JpnRecajCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc6810JpnRecajCrosswalkEdge;
