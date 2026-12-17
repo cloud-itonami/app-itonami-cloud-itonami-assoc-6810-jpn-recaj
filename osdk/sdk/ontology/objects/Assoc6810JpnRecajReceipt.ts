@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AssociationRule } from './AssociationRule.js';
+import type { Assoc6810JpnRecajSchemeEntry } from './Assoc6810JpnRecajSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CitationSource {
+export namespace Assoc6810JpnRecajReceipt {
   export type PropertyKeys =
-    | 'citationId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPeerReviewed'
-    | 'publicationDate'
-    | 'retrievalCount'
-    | 'ruleId'
-    | 'sourceTitle'
-    | 'sourceUrl'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly citingRules: $SingleLinkAccessor<AssociationRule>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc6810JpnRecajSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CitationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly citationId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +70,39 @@ export namespace CitationSource {
     /**
      *   property status: active
      *
-     *   display name: 'IsPeerReviewed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPeerReviewed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationDate'
+     *   display name: 'ReceiptId'
      */
-    readonly publicationDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RetrievalCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly retrievalCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'RootCid'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceTitle'
+     *   display name: 'SchemeEntryId'
      */
-    readonly sourceTitle: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'StorageBackend'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace CitationSource {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CitationSource, CitationSource.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc6810JpnRecajReceipt, Assoc6810JpnRecajReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CitationSource.Props = keyof CitationSource.Props,
-  > = $Osdk.Instance<CitationSource, OPTIONS, K>;
+    K extends keyof Assoc6810JpnRecajReceipt.Props = keyof Assoc6810JpnRecajReceipt.Props,
+  > = $Osdk.Instance<Assoc6810JpnRecajReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CitationSource.Props = keyof CitationSource.Props,
+    K extends keyof Assoc6810JpnRecajReceipt.Props = keyof Assoc6810JpnRecajReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CitationSource extends $ObjectTypeDefinition {
+export interface Assoc6810JpnRecajReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CitationSource';
-  primaryKeyApiName: 'citationId';
+  apiName: 'Assoc6810JpnRecajReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CitationSource.ObjectSet;
-    props: CitationSource.Props;
-    linksType: CitationSource.Links;
-    strictProps: CitationSource.StrictProps;
-    requiredProps: 'citationId';
-    apiName: 'CitationSource';
-    description: 'A referenceable source document or authority cited in association rules or compliance facts.';
-    displayName: 'Citation Source';
+    objectSet: Assoc6810JpnRecajReceipt.ObjectSet;
+    props: Assoc6810JpnRecajReceipt.Props;
+    linksType: Assoc6810JpnRecajReceipt.Links;
+    strictProps: Assoc6810JpnRecajReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc6810JpnRecajReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-6810-JPN-RECAJ.';
+    displayName: 'ASSOC-6810-JPN-RECAJ Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface CitationSource extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      citingRules: $ObjectMetadata.Link<AssociationRule, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc6810JpnRecajSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'citationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CitationId'
+       *   display name: 'CanonicalTargetId'
        */
-      citationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +205,39 @@ export interface CitationSource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPeerReviewed'
+       *   display name: 'OntologyVerificationState'
        */
-      isPeerReviewed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationDate'
+       *   display name: 'ReceiptId'
        */
-      publicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievalCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      retrievalCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'RootCid'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceTitle'
+       *   display name: 'SchemeEntryId'
        */
-      sourceTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'StorageBackend'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface CitationSource extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CitationSource';
+    rid: 'ri.Assoc6810JpnRecajReceipt';
     status: 'ACTIVE';
-    titleProperty: 'citationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CitationSource = {
+export const Assoc6810JpnRecajReceipt = {
   type: 'object',
-  apiName: 'CitationSource',
+  apiName: 'Assoc6810JpnRecajReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'citationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CitationSource',
+    rid: 'ri.Assoc6810JpnRecajReceipt',
   },
-} satisfies CitationSource & { internalDoNotUseMetadata: { rid: string } } as CitationSource;
+} satisfies Assoc6810JpnRecajReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc6810JpnRecajReceipt;
